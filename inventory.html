@@ -7,18 +7,19 @@
 <title>مخزون الكترونياتك</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2ee;--card:#fff;--ink:#14281f;--mute:#5c6f64;--line:#d3ddd5;--pcb:#0f6b4a;--pcb2:#0b5239;--warn:#b86e00;--bad:#b3261e;--soft:#e3efe7}
+:root{--bg:#f3f7fd;--card:#fff;--ink:#0f1f3a;--mute:#5b6b85;--line:#d6e0f0;--pcb:#1d6fe8;--pcb2:#1556b8;--warn:#b86e00;--bad:#c62828;--soft:#e6f0ff;--good:#1a7f4b}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5}
 .wrap{max-width:1150px;margin:0 auto;padding:16px}
-h1{margin:0 0 4px;font-size:24px;font-weight:800}
+h1{margin:0 0 4px;font-size:24px;font-weight:800;display:flex;align-items:center;gap:10px}
+h1::before{content:'⚡';display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--soft);border:2px solid var(--pcb);font-size:20px}
 .sub{color:var(--mute);margin:0 0 14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .stat b{display:block;font-size:20px;font-weight:800}
 .stat span{color:var(--mute);font-size:13px}
 .stat.main{background:var(--pcb);color:#fff;border-color:var(--pcb)}
-.stat.main span{color:#cfe8da}
+.stat.main span{color:#d6e6ff}
 input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
 input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--pcb);outline-offset:1px}
 button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:6px}
@@ -51,13 +52,13 @@ td.num{font-variant-numeric:tabular-nums}
 .mini{width:82px}
 .low .stk{border-color:var(--warn);background:#fff6e5}
 .out .stk{border-color:var(--bad);background:#fdecea}
-.ok{color:var(--pcb)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.ok{color:var(--good)}.warn{color:var(--warn)}.bad{color:var(--bad)}
 .mu{color:var(--mute);font-size:13px}
 .acts{display:flex;gap:5px}
 .empty{padding:28px;text-align:center;color:var(--mute)}
 .note{color:var(--mute);font-size:13px;margin-top:8px}
 dialog{border:1px solid var(--line);border-radius:10px;padding:16px;width:min(480px,94vw);color:var(--ink);font-family:inherit}
-dialog::backdrop{background:rgba(10,30,20,.45)}
+dialog::backdrop{background:rgba(10,25,60,.45)}
 dialog h2{margin:0 0 10px;font-size:18px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .full{grid-column:1/-1}
