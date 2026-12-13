@@ -224,6 +224,15 @@
             "description": "مستشعر قياس المسافة عالي الدقة VL53L0X بتقنية زمن الطيران (Time-of-Flight) بطول موجي 940 نانومتر، يعمل بجهد 2.8V–5V مع واجهة اتصال I2C. يمنح قياسات مسافة دقيقة وموثوقة بغض النظر عن لون الهدف أو انعكاسيته."
         },
         {
+            "id": "mq_gas_sensor_module",
+            "name": "حساس غاز ودخان MQ Series (Flying-Fish Gas Sensor Module)",
+            "category": "sensors",
+            "price_jod": 1.5,
+            "in_stock": true,
+            "tags": "mq sensor mq2 mq-2 mq135 gas smoke sensor flying-fish حساس غاز حساس دخان مستشعر غازات كشف تسرب الغاز انذار حريق 5v d0 a0 arduino esp32",
+            "description": "مودول حساس استشعار الغازات والدخان من سلسلة MQ (لوحة Flying-Fish) بأربعة أطراف (VCC, GND, D0, A0) ومقاوم متغير لضبط حساسية الكشف. يعمل بجهد 5V ومناسب لأنظمة إنذار الدخان وكشف تسرب الغاز ومراقبة جودة الهواء مع Arduino وESP32."
+        },
+        {
             "id": "l298n",
             "name": "درايفر محركات L298N (Motor Driver)",
             "category": "mods",
@@ -512,6 +521,15 @@
             "description": "طقم 10 قطع مشابك بطارية 9V، كل مشبك بسلكين بطول 15 سم: أحمر (+) وأسود (−)، طرفا الأسلاك جاهزان للتوصيل. مناسب للمشاريع الكثيرة أو الورش."
         },
         {
+            "id": "adapter_9v_2_5a_honoto",
+            "name": "محول طاقة AC-DC جداري 9V 2.5A (HONOTO Switching Power Adapter)",
+            "category": "power",
+            "price_jod": 5,
+            "in_stock": true,
+            "tags": "power adapter 9v 2.5a ac dc switching adapter honoto aos-255gp-1209023g dc barrel jack محول طاقة شاحن محول كهرباء 9 فولت 2.5 امبير اردوينو مشاريع قابس اوروبي",
+            "description": "محول طاقة (Switching Adapter) طراز HONOTO AOS-255GP-1209023G بدخل 100-240V AC وخرج ثابت 9V DC بتيار 2.5A، مزود بقابس جداري أوروبي ثنائي ومقبس DC Barrel Jack. مثالي لتغذية لوحات Arduino والمحركات والدوائر الإلكترونية."
+        },
+        {
             "id": "servo9g",
             "name": "سيرفو ميكرو 9G ديجيتال (Servo Motor)",
             "category": "motors",
@@ -537,6 +555,42 @@
             "in_stock": true,
             "tags": "stepper ستيبر ستيبير ستيبر موتور ستيبر ماتور محرك ستيبر محرك خطوي تدريجي 28byj-48 uln2003 motor",
             "description": "طقم محرك ستيبر (خطوي) 5V مع لوحة قيادة ULN2003، متوافق مع Arduino. مناسب للحركة الدقيقة والمشاريع التعليمية."
+        },
+        {
+            "id": "stepper_nema17_em505",
+            "name": "محرك ستيبر NEMA 17 مع ترس مسنن (Shinano Kenshi EM-505 / STP-42D2051)",
+            "category": "motors",
+            "price_jod": 10,
+            "in_stock": true,
+            "tags": "stepper motor nema 17 nema17 em-505 stp-42d2051 shinano kenshi 27x60g gear محرك ستيبر محرك خطوي نيما 17 طابعة ثلاثية الابعاد cnc روبوت",
+            "description": "محرك خطوي (Stepper Motor) قياس NEMA 17 من شركة Shinano Kenshi طراز EM-505 (STP-42D2051)، مزود بترس معدني مسنن على العمود وكابل شريطي مع كونيكتور. مثالي لمشاريع الطابعات ثلاثية الأبعاد 3D Printer، ماكينات CNC، والروبوتات الدقيقة."
+        },
+        {
+            "id": "stepper_nmb_pm42l",
+            "name": "محرك ستيبر دائري مع ترس حلزوني NMB-MAT PM42L-F48-XQJ7",
+            "category": "motors",
+            "price_jod": 4.0,
+            "in_stock": true,
+            "tags": "stepper motor nmb-mat pm42l-f48-xqj7 helical gear محرك ستيبر محرك خطوي دائري ترس حلزوني طابعة سكنر مشاريع الكترونية",
+            "description": "محرك خطوي (Can Stepper Motor) طراز NMB-MAT PM42L-F48-XQJ7 مزود بترس معدني حلزوني مائل على المحور مع أسلاك توصيل زرقاء. مناسب لأنظمة الحركة الخطية والطابعات والنماذج الميكانيكية الدقيقة."
+        },
+        {
+            "id": "stepper_nmb_pm35l",
+            "name": "محرك ستيبر دائري مع ترس مسنن NMB-MAT PM35L-048-YFA4",
+            "category": "motors",
+            "price_jod": 3.5,
+            "in_stock": true,
+            "tags": "stepper motor nmb-mat pm35l-048-yfa4 spur gear محرك ستيبر محرك خطوي صغير ترس مسنن روبوت مشاريع تحكم",
+            "description": "محرك خطوي مدمج (Can Stepper Motor) طراز NMB-MAT PM35L-048-YFA4 بترس معدني مسنن وكابل 4 أطراف مع كونيكتور أبيض جاهز للتوصيل. مثالي للتحكم الدقيق بالزاوية في مشاريع الأردوينو والروبوتات الصغيرة."
+        },
+        {
+            "id": "dc_geared_motor_saia_24v",
+            "name": "محرك تيار مستمر مع علبة تروس 24V DC (100–200 RPM) (Saia JP2CNM4YZG1-02)",
+            "category": "motors",
+            "price_jod": 5,
+            "in_stock": true,
+            "tags": "dc gear motor 24v 24vdc saia jp2cnm4yzg1-02 dual shaft 100rpm 200rpm rpm محرك تيار مستمر محرك تروس 24 فولت عزم عالي عمود مزدوج ماتور جير سرعة 100 200 دورة",
+            "description": "محرك تيار مستمر صناعي عالي العزم بجهد 24V DC وسرعة دوران تتراوح من 100 إلى 200 دورة في الدقيقة (100–200 RPM) من شركة Saia طراز JP2CNM4YZG1-02، مزود بعلبة تروس مدمجة وعمود دوران مزدوج مع سلكين وكونيكتور. مناسب للأتمتة الصناعية والمشاريع الميكانيكية التي تتطلب عزماً قوياً."
         },
         {
             "id": "tt",
@@ -951,6 +1005,15 @@
             "in_stock": true,
             "tags": "ملقط esd-15 esd15 مضاد للكهرباء الساكنة فولاذ مقاوم للصدأ صيانة الكترونيات لحام دقيق دوائر pcb tweezers",
             "description": "ملقط إلكترونيات احترافي طراز ESD-15 مضاد للكهرباء الساكنة، مثالي للوصول إلى الأماكن الضيقة والتعامل الدقيق مع القطع الصغيرة أثناء اللحام والصيانة."
+        },
+        {
+            "id": "uno_r3_dip_usb_b",
+            "name": "لوحة تطوير Arduino UNO R3 DIP مع كابل USB-B أزرق",
+            "category": "boards",
+            "price_jod": 7,
+            "in_stock": true,
+            "tags": "arduino uno r3 dip atmega328p-pu usb type-b cable اردوينو يونو قابلة للازالة كابل ازرق",
+            "description": "لوحة تطوير Arduino UNO R3 مزودة بشريحة المتحكم القابلة للإزالة ATmega328P-PU (DIP) ومنفذ USB Type-B القياسي مع كابل USB أزرق. متوافقة بالكامل مع بيئة Arduino IDE ومناسبة للمشاريع التعليمية والروبوتات."
         }
     ]
 }
