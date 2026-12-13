@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>مخزون الكترونياتك</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--card:#fff;--ink:#14281f;--mute:#5c6f64;--line:#d3ddd5;--pcb:#0f6b4a;--pcb2:#0b5239;--warn:#b86e00;--bad:#b3261e;--soft:#e3efe7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:15px;line-height:1.5}
+.wrap{max-width:1150px;margin:0 auto;padding:16px}
+h1{margin:0 0 4px;font-size:24px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-size:20px;font-weight:800}
+.stat span{color:var(--mute);font-size:13px}
+.stat.main{background:var(--pcb);color:#fff;border-color:var(--pcb)}
+.stat.main span{color:#cfe8da}
+input,select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--pcb);outline-offset:1px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);padding:6px 11px;border-radius:6px}
+button:hover{background:var(--soft)}
+button.pri{background:var(--pcb);border-color:var(--pcb);color:#fff;font-weight:700}
+button.pri:hover{background:var(--pcb2)}
+button.sell{border-color:var(--pcb);color:var(--pcb);font-weight:700}
+button.del{color:var(--bad)}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar #q{flex:1;min-width:180px;width:auto}
+.mg{display:flex;align-items:center;gap:6px;font-size:14px}
+.mg input{width:64px}
+.alerts{background:#fff8e8;border:1px solid #ecd9a8;border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.alerts summary{cursor:pointer;font-weight:700}
+.alerts p{margin:6px 0 0;font-size:14px}
+.alerts a{color:var(--pcb2);cursor:pointer;text-decoration:underline;margin-inline-end:8px;white-space:nowrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:14px;overflow:hidden}
+.card>summary{cursor:pointer;padding:11px 14px;background:var(--soft);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;list-style-position:inside}
+.cn{font-weight:800;font-size:17px}
+.cm{color:var(--mute);font-size:13px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:860px}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12.5px;color:var(--mute);font-weight:700}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+.nm{min-width:300px;border-color:transparent;background:transparent;font-weight:700}
+.nm:hover,.nm:focus{border-color:var(--line);background:#fff}
+.mini{width:82px}
+.low .stk{border-color:var(--warn);background:#fff6e5}
+.out .stk{border-color:var(--bad);background:#fdecea}
+.ok{color:var(--pcb)}.warn{color:var(--warn)}.bad{color:var(--bad)}
+.mu{color:var(--mute);font-size:13px}
+.acts{display:flex;gap:5px}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:8px}
+dialog{border:1px solid var(--line);border-radius:10px;padding:16px;width:min(480px,94vw);color:var(--ink);font-family:inherit}
+dialog::backdrop{background:rgba(10,30,20,.45)}
+dialog h2{margin:0 0 10px;font-size:18px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.advice{background:var(--soft);border-radius:8px;padding:10px 12px;margin:12px 0;font-size:14px;min-height:44px}
+.advice div+div{margin-top:3px}
+.advice button{padding:2px 8px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>مخزون الكترونياتك</h1>
+  <p class="sub">كل تصنيف في صندوق لحاله. عدّل أي رقم مباشرة في الجدول، وسجّل كل شراء من زر «شراء بضاعة» ليحسب لك تكلفة القطعة وربحها. الأرقام بالدينار.</p>
+
+  <div class="stats" id="stats"></div>
+  <div id="alerts"></div>
+
+  <div class="bar">
+    <input id="q" placeholder="ابحث باسم القطعة أو التصنيف">
+    <button class="pri" id="buyBtn">+ شراء بضاعة</button>
+    <label class="mg">هامش الربح المطلوب <input id="margin" type="number" min="0" step="1"> %</label>
+  </div>
+  <div class="bar">
+    <button id="undo">تراجع عن آخر عملية</button>
+    <button id="exp">نسخة احتياطية</button>
+    <button id="impBtn">استرجاع نسخة</button>
+    <button id="impStore">استيراد منتجات المتجر</button>
+    <input id="imp" type="file" accept=".json" hidden>
+  </div>
+
+  <div id="cats"></div>
+  <p class="note">البيانات محفوظة في متصفح هذا الجهاز فقط. خذ نسخة احتياطية من وقت لوقت، وتقدر تسترجعها على جهاز ثاني.</p>
+</div>
+
+<dialog id="buyDlg">
+  <h2>شراء بضاعة</h2>
+  <div class="g">
+    <div class="full"><label>القطعة</label><select id="bSel"></select></div>
+    <div class="nf"><label>اسم القطعة الجديدة</label><input id="bName"></div>
+    <div class="nf"><label>التصنيف</label><input id="bCat" list="catList"><datalist id="catList"></datalist></div>
+    <div><label>الكمية</label><input id="bQty" type="number" min="1" step="1"></div>
+    <div><label>المبلغ</label><input id="bAmt" type="number" min="0" step="0.01"></div>
+    <div><label>المبلغ هو</label><select id="bMode"><option value="total">إجمالي اللي دفعته</option><option value="unit">سعر القطعة الواحدة</option></select></div>
+    <div><label>شحن / جمرك (إجمالي، اختياري)</label><input id="bExtra" type="number" min="0" step="0.01"></div>
+    <div class="full"><label>سعر البيع للقطعة</label><input id="bPrice" type="number" min="0" step="0.01"></div>
+  </div>
+  <div class="advice" id="advice"></div>
+  <div class="acts"><button class="pri" id="bOk">تسجيل الشراء</button><button id="bCancel">إلغاء</button></div>
+</dialog>
+
+<script>
+const KEY='electronyatk_inventory_v1', MKEY='electronyatk_margin';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const m=n=>(Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CATS={boards:"المعالجات والبوردات",sensors:"حساسات",motors:"محركات ومواتير",mods:"مودولات ودرايفرات",wires:"أسلاك وتوصيل",comps:"مكونات",power:"البطاريات والطاقة",tools:"معدات"};
+const SEED=[
+["uno","Arduino Uno R3 ATmega328P (مع كابل)","boards",4],
+["nano","Arduino Nano V3.0 (ATmega328P CH340G, USB-C)","boards",4],
+["esp32","ESP32 DevKitC (ESP32-WROOM-32D)","boards",4.15],
+["esp32_typec_38pin","لوحة تطوير ESP32 Type-C (38 Pin - CP2102)","boards",7],
+["nodemcu_esp32s_wroom32e","لوحة تطوير NodeMCU ESP-32S WiFi & Bluetooth (ESP-WROOM-32E)","boards",6.75],
+["esp32_cp2102_typec_kit","لوحة تطوير ESP32 مع CP2102 ووحدة WROOM-32 (مع 10 كابلات)","boards",7],
+["uno_r3_typec_ch340g","لوحة تطوير Arduino UNO R3 (Type-C - CH340G)","boards",6],
+["uno_r3_dip_usb_b","لوحة تطوير Arduino UNO R3 DIP مع كابل USB-B أزرق","boards",7],
+["tcrt","حساس تتبع الخط TCRT5000 (Line Follower)","sensors",1.3],
+["hcsr04","حساس مسافة بالموجات فوق الصوتية HC-SR04 (Ultrasonic)","sensors",1.5],
+["dht11","حساس حرارة ورطوبة DHT11","sensors",2.25],
+["ir_obstacle_avoidance_sensor","حساس استشعار الأشعة تحت الحمراء لتجنب العوائق (3PIN)","sensors",1.25],
+["hcsr04_with_bracket","حساس مسافة HC-SR04 مع حامل عملي (Ultrasonic with Bracket)","sensors",2.5],
+["soil_moisture_sensor_lm393","حساس كشف رطوبة التربة LM393 (3.3V–5V Soil Moisture Sensor)","sensors",1.5],
+["vl53l0x_tof_sensor","حساس قياس المسافة VL53L0X ToF (GY-VL53L0XV2 I2C)","sensors",2.25],
+["mq_gas_sensor_module","حساس غاز ودخان MQ Series (Flying-Fish Gas Sensor Module)","sensors",1.5],
+["l298n","درايفر محركات L298N (Motor Driver)","mods",2.25],
+["joy","عصا تحكم جويستيك ثنائية المحور (Joystick Module)","mods",1.2],
+["drv8833","مودول درايفر محرك مزدوج مصغر DRV8833 (10V 1.5A)","mods",1.5],
+["mini560_3v3","محول DC-DC Mini560 (جهد ثابت 3.3V)","mods",2.2],
+["mini560_5v","محول DC-DC Mini560 (جهد ثابت 5V)","mods",2.2],
+["miniboost_3v7_12v","وحدة رافعة للجهد DC-DC Mini Boost (من 3.7V إلى 12V)","mods",1.2],
+["stepup_5v_12v_typec","وحدة رفع جهد DC-DC من 5V إلى 12V بمنفذ Type-C","mods",0.75],
+["tp4056_18650_charge_protect_typec","وحدة شحن وحماية بطاريات الليثيوم 18650 (3.7V) بمنفذ Type-C","mods",1.5],
+["kcd1_rocker_switch_red","مفتاح تشغيل روكر أحمر (KCD1 Rocker Switch 2-Pin)","mods",0.4],
+["tft","شاشة TFT ملونة 2.0 إنش ST7789V (240×320)","mods",5],
+["esp32exp","لوحة توسيع ESP32 – 38 Pin (Expansion Board)","mods",3],
+["solar45","لوح طاقة شمسية 4.5V (Solar Panel)","mods",1.5],
+["relay","مودول ريلاي 5V قناة واحدة مع عزل OPTO","mods",1.25],
+["buzzer","بازر صفارة (Buzzer)","mods",0.4],
+["lcd1602_i2c_blue","شاشة عرض LCD 1602 I2C (16×2) إضاءة خلفية زرقاء","mods",2.5],
+["jmm","أسلاك جمبر ذكر-ذكر 40 سلك – 30 سم (Jumper M-M)","wires",1.2],
+["jmf","أسلاك جمبر ذكر-أنثى 40 سلك – 30 سم (Jumper M-F)","wires",1.2],
+["jff","أسلاك جمبر أنثى-أنثى 40 سلك – 30 سم (Jumper F-F)","wires",1.2],
+["bb","بردبورد 400 نقطة (Breadboard)","wires",1.25],
+["jmm_10cm_20pcs","أسلاك جمبر ذكر-ذكر 20 سلك – 10 سم (Jumper M-M)","wires",0.75],
+["jff_10cm_20pcs","أسلاك جمبر أنثى-أنثى 20 سلك – 10 سم (Jumper F-F)","wires",0.75],
+["jmf_10cm_20pcs","أسلاك جمبر ذكر-أنثى 20 سلك – 10 سم (Jumper M-F)","wires",0.75],
+["mb102_breadboard_830","لوحة تجارب بدون لحام MB-102 (بريدبورد 830 نقطة)","wires",1.9],
+["dc_power_jack_pair_15cm","أزواج موصلات قابس طاقة DC ذكر وأنثى (15 سم)","wires",0.9],
+["alligator_clips_10pcs_45cm","مشابك تمساح ملونة برأسين - 10 قطع (45 سم)","wires",2.5],
+["alligator_clips_2pcs_45cm","مشابك تمساح ملونة برأسين - قطعتين (45 سم)","wires",0.75],
+["jmm_20cm","أسلاك جمبر ذكر-ذكر – 20 سم (Jumper M-M 20cm)","wires",1],
+["jmf_20cm","أسلاك جمبر ذكر-أنثى – 20 سم (Jumper M-F 20cm)","wires",1],
+["jff_20cm","أسلاك جمبر أنثى-أنثى – 20 سم (Jumper F-F 20cm)","wires",1],
+["led_diffused_single","مصباح LED ثنائي القطب - عدسة مستديرة موزعة (3V 20mA) - بالحبة","comps",0.05],
+["led_diffused_pack_20","مجموعة مصابيح LED ثنائية القطب (20 ليد)","comps",0.8],
+["d4007","ديود 1N4007 (Rectifier Diode 1A 1000V)","comps",0.05],
+["d4148","ديود 1N4148 (Signal Diode سريع صغير)","comps",0.05],
+["fr107","ديود FR107 (Fast Recovery 1A 1000V)","comps",0.05],
+["d5408","ديود 1N5408 (Rectifier Diode 3A 1000V)","comps",0.05],
+["d5822","ديود شوتكي 1N5822 (Schottky Diode 3A 40V)","comps",0.05],
+["d5819","ديود شوتكي 1N5819 (Schottky Diode 1A 40V)","comps",0.05],
+["d5399","ديود 1N5399 (Rectifier Diode 1.5A 1000V)","comps",0.05],
+["fr207","ديود FR207 (Fast Recovery 2A 1000V)","comps",0.05],
+["dkit","مجموعة ديودات متنوعة (8 أنواع × 5 حبات = 40 ديود)","comps",1.7],
+["res25","مقاومة 220 أوم 1/4 واط (25 حبة) – Resistor 220Ω","comps",0.7],
+["res1","مقاومة 220 أوم 1/4 واط (حبة واحدة) – Resistor 220Ω","comps",0.04],
+["cap10uf50v","مواسع كيميائي 10 ميكروفاراد 50 فولت (Electrolytic Capacitor 10uF 50V)","comps",0.05],
+["pot_b2k","مقاومة متغيرة بوتنشوميتر B2K (Potentiometer B2K 2KΩ)","comps",0.2],
+["pot_b1k","مقاومة متغيرة بوتنشوميتر B1K (Potentiometer B1K 1KΩ)","comps",0.2],
+["pot_b10k","مقاومة متغيرة بوتنشوميتر B10K (Potentiometer B10K 10KΩ)","comps",0.2],
+["ldr_5mm","مستشعر ضوئي LDR 5 مم (Photoresistor 5mm)","comps",0.1],
+["push_button_mini","مفتاح ضغط صغير الحجم (Mini Push Button)","comps",0.03],
+["l7805cv_regulator","منظم جهد خطي L7805CV 5V (Voltage Regulator 5V 1.5A)","comps",0.35],
+["battary_18650_3.7v","بطارية ليثيوم 18650، 3.7 فولت، 2600 مللي أمبير","power",3],
+["h1x18650","حامل بطارية 1 خلية مع أسلاك – 3.7V (Battery Holder 1×18650)","power",0.4],
+["h2x18650","حامل بطارية 2 خلية مع أسلاك (Battery Holder 2×18650)","power",0.9],
+["h3x18650","حامل بطارية 3 خلايا مع أسلاك (Battery Holder 3×18650)","power",1.1],
+["h4x18650","حامل بطارية 4 خلايا مع أسلاك (Battery Holder 4×18650)","power",1.25],
+["clip9v","سلك مشبك بطارية 9V – 15 سم (9V Battery Clip)","power",0.25],
+["clip9v10","مشابك بطارية 9V – 10 قطع، أسلاك 15 سم (9V Battery Clip ×10)","power",2],
+["adapter_9v_2_5a_honoto","محول طاقة AC-DC جداري 9V 2.5A (HONOTO Switching Power Adapter)","power",5],
+["servo9g","سيرفو ميكرو 9G ديجيتال (Servo Motor)","motors",3.25],
+["servo_sg90_9g","محرك سيرفو صغير SG90 9G - Mini Servo Motor","motors",2],
+["stepper","محرك ستيبر 5V مع درايفر ULN2003 (Stepper Motor)","motors",3],
+["stepper_nema17_em505","محرك ستيبر NEMA 17 مع ترس مسنن (Shinano Kenshi EM-505 / STP-42D2051)","motors",10],
+["stepper_nmb_pm42l","محرك ستيبر دائري مع ترس حلزوني NMB-MAT PM42L-F48-XQJ7","motors",4],
+["stepper_nmb_pm35l","محرك ستيبر دائري مع ترس مسنن NMB-MAT PM35L-048-YFA4","motors",3.5],
+["dc_geared_motor_saia_24v","محرك تيار مستمر مع علبة تروس 24V DC (100–200 RPM) (Saia JP2CNM4YZG1-02)","motors",5],
+["tt","محرك TT مع علبة تروس 3-6V (DC Gear Motor)","motors",1.5],
+["n20","محرك تروس معدني N20 (3-6V)","motors",5],
+["coreless716","محرك كوربلس 716 صغير 7×16 مم (Coreless Motor)","motors",2.2],
+["a2208-2600kv","محرك درون A2208 2600KV + عدة تثبيت (Brushless Motor)","motors",11],
+["esc40a","متحكم ESC 40A للمحرك بدون فرش (Brushless ESC)","motors",10],
+["xxd930kv","محرك درون XXD 930KV بدون فرش (Brushless Motor)","motors",8],
+["esc30a","متحكم ESC 30A للمحرك بدون فرش (Brushless ESC)","motors",8],
+["drone-a2208-esc40","طقم درون A2208 2600KV + ESC 40A (محرك مع متحكم)","motors",21],
+["drone-xxd930-esc30","طقم درون XXD 930KV + ESC 30A (محرك مع متحكم)","motors",16],
+["brl1503x4","طقم 4 محركات درون 1503 2750KV بدون فرش + 4 مراوح","motors",10],
+["brl1503","محرك درون 1503 2750KV بدون فرش (Brushless Motor)","motors",3],
+["vib_motor_flat","محرك اهتزاز مسطح صغير (Mini Flat Vibration Motor)","motors",0.75],
+["water_pump_usb_5v","مضخة ماء غاطسة صامتة 3V–5V بمنفذ USB (Silent Submersible Water Pump)","motors",3],
+["water_pump_self_priming_5v","مضخة ماء صغيرة ذاتية الشفط 3.7V–5V (Self-Priming Mini Pump)","motors",2.5],
+["tt_motor_wheel_kit","مجموعة محرك TT مزدوج العمود (3–6V) مع عجلة بلاستيكية","motors",1.9],
+["soldering_iron_digital_kit","طقم مكواة لحام بتحكم في درجة الحرارة وشاشة رقمية (قابس أوروبي)","tools",4.25],
+["tweezers_set_4pcs_esd","طقم ملاقيط دقيقة 4 قطع مضادة للكهرباء الساكنة (ESD)","tools",3.5],
+["solder_wire_20g_low_melt","سلك لحام إلكتروني بكرة 20 جرام - نقطة انصهار منخفضة","tools",2.5],
+["tweezer_esd10","ملقط إلكترونيات دقيق ESD-10 (مضاد للكهرباء الساكنة)","tools",1],
+["tweezer_esd13","ملقط إلكترونيات دقيق ESD-13 (مضاد للكهرباء الساكنة)","tools",1.5],
+["tweezer_esd14","ملقط إلكترونيات دقيق ESD-14 (مضاد للكهرباء الساكنة)","tools",1],
+["tweezer_esd15","ملقط إلكترونيات دقيق ESD-15 (مضاد للكهرباء الساكنة)","tools",1.5]
+];
+const fromSeed=r=>({id:uid(),sid:r[0],name:r[1],cat:CATS[r[2]],stock:0,bought:0,sold:0,cost:0,price:r[3],revenue:0,cogs:0});
+const MIG={'بوردات':CATS.boards,'طاقة وبطاريات':CATS.power};
+let items=load(), snap=null, closed=new Set();
+function load(){try{return (JSON.parse(localStorage.getItem(KEY))||[]).map(i=>({...i,cat:MIG[i.cat]||i.cat}))}catch(e){return []}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){alert('تعذر الحفظ على هذا المتصفح')}}
+if(!items.length){items=SEED.map(fromSeed);persist()}
+try{$('margin').value=localStorage.getItem(MKEY)||30}catch(e){$('margin').value=30}
+const margin=()=>parseFloat($('margin').value)||0;
+const get=id=>items.find(i=>i.id===id);
+function change(fn){snap=JSON.stringify(items);fn();persist();render()}
+
+function profitHtml(i){
+  if(!(i.cost>0))return '<span class="mu">أدخل التكلفة</span>';
+  const p=i.price-i.cost,pct=p/i.cost*100,c=p<=0?'bad':pct<margin()?'warn':'ok';
+  return `<b class="${c}">${m(p)}</b> <small class="mu">(${Math.round(pct)}%)</small>`}
+const rowCls=i=>i.bought>0?(i.stock<=0?'out':i.stock<=2?'low':''):'';
+function rowHtml(i){
+  const k=i.id;
+  const f=(fld,v,st,blank)=>`<input class="mini ${fld==='stock'?'stk':''}" type="number" min="0" ${st} value="${blank&&!v?'':v}" placeholder="0" onchange="setF('${k}','${fld}',this.value)">`;
+  return `<tr id="r-${k}" class="${rowCls(i)}"><td><input class="nm" value="${esc(i.name)}" onchange="setF('${k}','name',this.value)"></td>
+  <td>${f('stock',i.stock,'step="1"')}</td><td class="num">${i.bought}</td><td class="num">${i.sold}</td>
+  <td>${f('cost',i.cost,'step="0.001"',1)}</td><td>${f('price',i.price,'step="0.01"')}</td>
+  <td class="num" id="p-${k}">${profitHtml(i)}</td>
+  <td><div class="acts"><button class="sell" onclick="sell('${k}',1)">بيع 1</button><button onclick="sellN('${k}')">بيع…</button><button onclick="openBuy('${k}')">شراء</button><button class="del" onclick="del('${k}')">حذف</button></div></td></tr>`}
+function catMeta(l){
+  const u=l.reduce((s,i)=>s+i.stock,0),cap=l.reduce((s,i)=>s+i.stock*i.cost,0),val=l.reduce((s,i)=>s+i.stock*i.price,0);
+  return `${l.length} صنف | ${u} قطعة متبقية | رأس المال ${m(cap)} | بسعر البيع ${m(val)}`}
+function renderStats(){
+  const units=items.reduce((s,i)=>s+i.stock,0),cap=items.reduce((s,i)=>s+i.stock*i.cost,0),exp=items.reduce((s,i)=>s+i.stock*i.price,0);
+  const rev=items.reduce((s,i)=>s+i.revenue,0),profit=rev-items.reduce((s,i)=>s+i.cogs,0);
+  $('stats').innerHTML=[['main',units,'قطعة متبقية'],['',items.length,'عدد الأصناف'],['',m(cap),'رأس مال المتبقي'],['',m(exp),'قيمة المتبقي بسعر البيع'],['',m(exp-cap),'ربح متوقع من المتبقي'],['',m(rev),'مبيعات حتى الآن'],['',m(profit),'ربح محقق حتى الآن']]
+    .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('')}
+function renderAlerts(){
+  const g=[['خلصت',i=>i.bought>0&&i.stock<=0],['قربت تخلص (2 أو أقل)',i=>i.stock>0&&i.stock<=2],
+    ['موجودة بدون سعر شراء',i=>i.stock>0&&!(i.cost>0)],['سعر البيع أقل من التكلفة أو يساويها',i=>i.cost>0&&i.price<=i.cost],
+    ['ربحها أقل من الهامش المطلوب',i=>i.cost>0&&i.price>i.cost&&(i.price-i.cost)/i.cost*100<margin()]]
+    .map(([t,fn])=>[t,items.filter(fn)]).filter(x=>x[1].length);
+  $('alerts').innerHTML=g.length?`<details class="alerts"><summary>تنبيهات (${g.reduce((s,x)=>s+x[1].length,0)})</summary>${g.map(([t,l])=>`<p><b>${t}:</b> ${l.slice(0,8).map(i=>`<a onclick="goto('${i.id}')">${esc(i.name.split(' (')[0])}</a>`).join('')}${l.length>8?`و ${l.length-8} أخرى`:''}</p>`).join('')}</details>`:''}
+function goto(id){const r=$('r-'+id);if(!r){$('q').value='';render();return goto(id)}
+  r.closest('details').open=true;r.scrollIntoView({block:'center'});r.style.background='#fff3c4';setTimeout(()=>r.style.background='',1600)}
+function render(){
+  const t=$('q').value.trim().toLowerCase(),order=Object.values(CATS);
+  items.forEach(i=>{const c=i.cat||'أخرى';if(!order.includes(c))order.push(c)});
+  let h='';
+  order.forEach(c=>{
+    const all=items.filter(i=>(i.cat||'أخرى')===c);if(!all.length)return;
+    const list=all.filter(i=>!t||(i.name+' '+c).toLowerCase().includes(t)).sort((a,b)=>a.name.localeCompare(b.name));
+    if(!list.length)return;
+    h+=`<details class="card" ${t||!closed.has(c)?'open':''} ontoggle="tg(this)" data-c="${esc(c)}"><summary><span class="cn">${esc(c)}</span><span class="cm" data-c="${esc(c)}">${catMeta(all)}</span></summary>
+    <div class="scroll"><table><thead><tr><th>القطعة</th><th>المتبقي</th><th>اشتريت</th><th>بعت</th><th>تكلفة القطعة</th><th>سعر البيع</th><th>ربح القطعة</th><th></th></tr></thead><tbody>${list.map(rowHtml).join('')}</tbody></table></div></details>`});
+  $('cats').innerHTML=h||'<div class="empty">ما في نتائج</div>';
+  renderStats();renderAlerts()}
+function tg(d){if($('q').value.trim())return;const c=d.dataset.c;d.open?closed.delete(c):closed.add(c)}
+function setF(id,f,v){const i=get(id);if(!i)return;snap=JSON.stringify(items);
+  if(f==='name'){v=String(v).trim();if(v)i.name=v}
+  else if(f==='stock'){v=Math.max(0,parseInt(v,10)||0);i.bought=i.sold===0?v:Math.max(0,i.bought+v-i.stock);i.stock=v}
+  else i[f]=Math.round(Math.max(0,parseFloat(v)||0)*1000)/1000;
+  persist();const r=$('r-'+id);r.className=rowCls(i);$('p-'+id).innerHTML=profitHtml(i);
+  document.querySelectorAll('.cm').forEach(e=>e.innerHTML=catMeta(items.filter(x=>(x.cat||'أخرى')===e.dataset.c)));
+  renderStats();renderAlerts()}
+$('margin').onchange=()=>{try{localStorage.setItem(MKEY,margin())}catch(e){}render()};
+$('q').oninput=render;
+
+function sell(id,q){const i=get(id);if(!i)return;if(q>i.stock){alert('المتبقي من «'+i.name+'» هو '+i.stock+' فقط');return}
+  change(()=>{i.stock-=q;i.sold+=q;i.revenue+=q*i.price;i.cogs+=q*i.cost})}
+function sellN(id){const i=get(id),q=parseInt(prompt('كم قطعة بعت من «'+i.name+'»؟','1'),10);if(q>0)sell(id,q)}
+function del(id){const i=get(id);if(confirm('حذف «'+i.name+'» نهائيا؟'))change(()=>{items=items.filter(x=>x.id!==id)})}
+
+/* شراء بضاعة */
+function fillSel(sel){
+  let h='<option value="new">+ قطعة جديدة</option>';
+  Object.values(CATS).concat([...new Set(items.map(i=>i.cat).filter(c=>c&&!Object.values(CATS).includes(c)))]).forEach(c=>{
+    const l=items.filter(i=>i.cat===c).sort((a,b)=>a.name.localeCompare(b.name));
+    if(l.length)h+=`<optgroup label="${esc(c)}">${l.map(i=>`<option value="${i.id}">${esc(i.name)}</option>`).join('')}</optgroup>`});
+  $('bSel').innerHTML=h;$('bSel').value=sel;
+  $('catList').innerHTML=[...new Set(items.map(i=>i.cat).filter(Boolean))].map(c=>`<option value="${esc(c)}">`).join('')}
+function onSel(){const isNew=$('bSel').value==='new';document.querySelectorAll('.nf').forEach(e=>e.style.display=isNew?'':'none');
+  const i=get($('bSel').value);$('bPrice').value=i&&i.price?i.price:'';calc()}
+function openBuy(id){fillSel(id||'new');['bName','bCat','bQty','bAmt','bExtra'].forEach(k=>$(k).value='');$('bMode').value='total';onSel();$('buyDlg').showModal()}
+let sug=0;
+function calc(){
+  const it=get($('bSel').value),q=parseInt($('bQty').value,10)||0,amt=parseFloat($('bAmt').value)||0,ex=parseFloat($('bExtra').value)||0,price=parseFloat($('bPrice').value)||0;
+  if(q<=0||amt<=0){$('advice').innerHTML='<span class="mu">اكتب الكمية والمبلغ وبحسب لك تكلفة القطعة والربح.</span>';return null}
+  const total=($('bMode').value==='total'?amt:amt*q)+ex,unit=total/q;
+  const newAvg=it&&it.stock>0&&it.cost>0?(it.stock*it.cost+total)/(it.stock+q):unit;
+  sug=Math.ceil(newAvg*(1+margin()/100)/0.05-1e-9)*0.05;
+  let h=`<div>القطعة عليك بهاي الدفعة: <b>${m(unit)}</b> <span class="mu">(الإجمالي ${m(total)})</span></div>`;
+  if(it&&it.stock>0&&it.cost>0)h+=`<div>متوسط تكلفة القطعة بعد ضمها للمخزون: <b>${m(newAvg)}</b> <span class="mu">(كان ${m(it.cost)})</span></div>`;
+  if(price>0){const p=price-newAvg,pct=p/newAvg*100;
+    h+=`<div>ببيع بـ ${m(price)}: ربحك <b class="${p<=0?'bad':pct<margin()?'warn':'ok'}">${m(p)}</b> للقطعة (${Math.round(pct)}%)${p<=0?' ← أقل من التكلفة!':''}، وإذا بعت الدفعة كلها <b>${m(p*q)}</b></div>`}
+  h+=`<div>السعر المقترح لهامش ${margin()}%: <b>${m(sug)}</b> <button onclick="useSug()">استعمله</button></div>`;
+  $('advice').innerHTML=h;return{it,q,total,unit,newAvg,price}}
+function useSug(){$('bPrice').value=sug.toFixed(2);calc()}
+['bQty','bAmt','bExtra','bPrice','bMode'].forEach(k=>$(k).oninput=calc);
+$('bSel').onchange=onSel;$('buyBtn').onclick=()=>openBuy();$('bCancel').onclick=()=>$('buyDlg').close();
+$('bOk').onclick=()=>{
+  const r=calc();if(!r){alert('اكتب الكمية والمبلغ');return}
+  let it=r.it;const name=$('bName').value.trim();
+  if(!it&&!name){alert('اكتب اسم القطعة الجديدة');return}
+  change(()=>{
+    if(!it){it={id:uid(),name,cat:$('bCat').value.trim()||'أخرى',stock:0,bought:0,sold:0,cost:0,price:0,revenue:0,cogs:0};items.push(it)}
+    it.cost=Math.round(r.newAvg*1000)/1000;it.stock+=r.q;it.bought+=r.q;if(r.price>0)it.price=r.price;
+    (it.buys=it.buys||[]).push({d:new Date().toISOString().slice(0,10),q:r.q,t:Math.round(r.total*100)/100})});
+  $('buyDlg').close()};
+
+/* نسخ احتياطي واستيراد */
+$('undo').onclick=()=>{if(!snap){alert('ما في عملية للتراجع عنها');return}items=JSON.parse(snap);snap=null;persist();render()};
+$('exp').onclick=()=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(items,null,1)],{type:'application/json'}));
+  a.download='electronyatk-inventory-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+$('impBtn').onclick=()=>$('imp').click();
+$('imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;
+    if(confirm('راح يستبدل المخزون الحالي بالنسخة ('+d.length+' صنف). متأكد؟'))change(()=>{items=d.map(i=>({...i,cat:MIG[i.cat]||i.cat}))})}catch(x){alert('الملف غير صالح')}};
+  r.readAsText(f);e.target.value=''};
+$('impStore').onclick=()=>{const have=new Set(items.map(i=>i.sid).filter(Boolean));const add=SEED.filter(r=>!have.has(r[0]));
+  if(!add.length){alert('كل منتجات المتجر موجودة أصلا');return}
+  if(confirm('إضافة '+add.length+' منتج من المتجر بكمية 0 وسعر البيع الحالي؟'))change(()=>add.forEach(r=>items.push(fromSeed(r))))};
+render();
+</script>
+</body>
+</html>
