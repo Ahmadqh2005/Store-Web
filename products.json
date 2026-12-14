@@ -227,7 +227,7 @@
             "id": "mq_gas_sensor_module",
             "name": "حساس غاز ودخان MQ Series (Flying-Fish Gas Sensor Module)",
             "category": "sensors",
-            "price_jod": 1.5,
+            "price_jod": 1.8,
             "in_stock": true,
             "tags": "mq sensor mq2 mq-2 mq135 gas smoke sensor flying-fish حساس غاز حساس دخان مستشعر غازات كشف تسرب الغاز انذار حريق 5v d0 a0 arduino esp32",
             "description": "مودول حساس استشعار الغازات والدخان من سلسلة MQ (لوحة Flying-Fish) بأربعة أطراف (VCC, GND, D0, A0) ومقاوم متغير لضبط حساسية الكشف. يعمل بجهد 5V ومناسب لأنظمة إنذار الدخان وكشف تسرب الغاز ومراقبة جودة الهواء مع Arduino وESP32."
@@ -522,12 +522,12 @@
         },
         {
             "id": "adapter_9v_2_5a_honoto",
-            "name": "محول طاقة AC-DC جداري 9V 2.5A (HONOTO Switching Power Adapter)",
+            "name": "محول طاقة AC-DC جداري 9V 2.5A (HONOTO Switching Power Adapter) - سلك بطول 2 متر",
             "category": "power",
             "price_jod": 5,
             "in_stock": true,
-            "tags": "power adapter 9v 2.5a ac dc switching adapter honoto aos-255gp-1209023g dc barrel jack محول طاقة شاحن محول كهرباء 9 فولت 2.5 امبير اردوينو مشاريع قابس اوروبي",
-            "description": "محول طاقة (Switching Adapter) طراز HONOTO AOS-255GP-1209023G بدخل 100-240V AC وخرج ثابت 9V DC بتيار 2.5A، مزود بقابس جداري أوروبي ثنائي ومقبس DC Barrel Jack. مثالي لتغذية لوحات Arduino والمحركات والدوائر الإلكترونية."
+            "tags": "power adapter 9v 2.5a ac dc switching adapter honoto aos-255gp-1209023g dc barrel jack 2m 2 meter محول طاقة شاحن محول كهرباء 9 فولت 2.5 امبير سلك مترين اردوينو مشاريع قابس اوروبي",
+            "description": "محول طاقة (Switching Adapter) طراز HONOTO AOS-255GP-1209023G بدخل 100-240V AC وخرج ثابت 9V DC بتيار 2.5A، مزود بقابس جداري أوروبي ثنائي ومقبس DC Barrel Jack، مع سلك طويل بطول 2 متر (مترين) لسهولة التوصيل والحركة. مثالي لتغذية لوحات Arduino والمحركات والدوائر الإلكترونية."
         },
         {
             "id": "servo9g",
@@ -1008,12 +1008,12 @@
         },
         {
             "id": "uno_r3_dip_usb_b",
-            "name": "لوحة تطوير Arduino UNO R3 DIP مع كابل USB-B أزرق",
+            "name": "🔥 لوحة Arduino UNO R3 الأصلية (Made in Italy - Original DIP) مع كابل USB-B",
             "category": "boards",
             "price_jod": 7,
             "in_stock": true,
-            "tags": "arduino uno r3 dip atmega328p-pu usb type-b cable اردوينو يونو قابلة للازالة كابل ازرق",
-            "description": "لوحة تطوير Arduino UNO R3 مزودة بشريحة المتحكم القابلة للإزالة ATmega328P-PU (DIP) ومنفذ USB Type-B القياسي مع كابل USB أزرق. متوافقة بالكامل مع بيئة Arduino IDE ومناسبة للمشاريع التعليمية والروبوتات."
+            "tags": "arduino uno r3 original made in italy dip atmega328p-pu usb type-b cable اردوينو يونو اصلي ايطالي اوريجينال قابلة للازالة كابل ازرق",
+            "description": "✨ الإصدار الإيطالي الأصلي (Original Made in Italy) بأعلى معايير الجودة والموثوقية! لوحة تطوير Arduino UNO R3 مزودة بشريحة المتحكم القابلة للإزالة ATmega328P-PU (DIP) ومنفذ USB Type-B القياسي مع كابل USB أزرق. الخيار الأول للمهندسين والمشاريع الاحترافية التي تتطلب ثباتاً عالياً وأداءً مضموناً 100% مع بيئة Arduino IDE."
         }
     ]
 }
