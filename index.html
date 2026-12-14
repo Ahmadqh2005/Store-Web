@@ -459,7 +459,6 @@
             position: fixed;
             right: 24px;
             bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-            /* Dark slate color for light theme to contrast with blue cart bar */
             background: #dcbc1c;
             color: #f0eaf1;
             border: none;
@@ -920,6 +919,9 @@
             padding: 30px 12px 110px;
         }
 
+        /* =========================================================
+           ANNOUNCEMENT LOOPING IMAGE SLIDER STYLES
+           ========================================================= */
         #ann-toggle {
             display: none;
         }
@@ -927,13 +929,24 @@
         #ann-ov {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(4px);
+            background: rgba(0, 0, 0, 0.68);
+            backdrop-filter: blur(5px);
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 16px;
             z-index: 50;
+            animation: annFadeIn 0.25s ease-out;
+        }
+
+        @keyframes annFadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
         }
 
         #ann-toggle:checked+#ann-ov {
@@ -944,35 +957,148 @@
             position: relative;
             background: var(--card);
             border: 1px solid var(--bd);
-            border-radius: 18px;
+            border-radius: 20px;
             max-width: 440px;
             width: 100%;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+            user-select: none;
         }
 
         .ann-close {
             position: absolute;
-            top: 10px;
-            left: 10px;
+            top: 12px;
+            left: 12px;
             width: 34px;
             height: 34px;
             border-radius: 50%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
             color: #ffffff;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             display: grid;
             place-items: center;
             cursor: pointer;
+            z-index: 5;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: background 0.2s, transform 0.2s;
         }
 
-        .ann-box img {
+        .ann-close:hover {
+            background: rgba(239, 68, 68, 0.9);
+            transform: scale(1.06);
+        }
+
+        /* Slider Viewport & Track (LTR forced on track so translateX(-index * 100%) works cleanly) */
+        .ann-slider-wrap {
+            position: relative;
             width: 100%;
-            max-height: 75vh;
+            background: var(--bg);
+            overflow: hidden;
+            direction: ltr;
+        }
+
+        .ann-track {
+            display: flex;
+            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+
+        .ann-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ann-slide img {
+            width: 100%;
+            max-height: 70vh;
             object-fit: contain;
             display: block;
-            background: var(--bg);
+            pointer-events: none;
+        }
+
+        /* Prev / Next Slider Arrows */
+        .ann-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 4;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .ann-nav:hover {
+            background: var(--ac);
+            transform: translateY(-50%) scale(1.08);
+        }
+
+        .ann-prev {
+            left: 10px;
+        }
+
+        .ann-next {
+            right: 10px;
+        }
+
+        /* Bottom Pagination Dots */
+        .ann-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 7px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            z-index: 4;
+        }
+
+        .ann-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 0;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+
+        .ann-dot.active {
+            width: 22px;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        /* Auto-slide Progress Bar */
+        .ann-progress {
+            height: 3px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .ann-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--y);
         }
 
         .ann-btn {
@@ -985,6 +1111,11 @@
             font-weight: 700;
             font-size: 15px;
             cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .ann-btn:hover {
+            opacity: 0.92;
         }
     </style>
 </head>
@@ -1059,16 +1190,33 @@
         <div class="sh" id="sh"></div>
     </div>
 
-    <!-- === PASTE THE NEW HTML HERE === -->
-    <input type="checkbox" id="ann-toggle">
-    <div id="ann-ov">
-        <div class="ann-box">
+    <!-- === ANNOUNCEMENT LOOPING SLIDER POPUP === -->
+    <input type="checkbox" id="ann-toggle" onchange="if(this.checked) stopAnnSlider();">
+    <div id="ann-ov" onclick="if(event.target === this) { $('ann-toggle').checked = true; stopAnnSlider(); }">
+        <div class="ann-box" id="ann-box">
             <label for="ann-toggle" class="ann-close" aria-label="إغلاق">✕</label>
-            <img src="/static/announcements/free_delivery.jpg" alt="إعلان المتجر">
+
+            <div class="ann-slider-wrap" id="ann-slider-wrap">
+                <!-- Slides are rendered dynamically from ANN_IMAGES array in JS -->
+                <div class="ann-track" id="ann-track"></div>
+
+                <!-- Navigation Arrows -->
+                <button type="button" class="ann-nav ann-prev" id="ann-prev" aria-label="السابق">‹</button>
+                <button type="button" class="ann-nav ann-next" id="ann-next" aria-label="التالي">›</button>
+
+                <!-- Pagination Dots -->
+                <div class="ann-dots" id="ann-dots"></div>
+            </div>
+
+            <!-- Visual Timer Progress Bar -->
+            <div class="ann-progress">
+                <div class="ann-progress-bar" id="ann-progress-bar"></div>
+            </div>
+
             <label for="ann-toggle" class="ann-btn">تصفح المتجر ⚡</label>
         </div>
     </div>
-    <!-- === END OF NEW HTML === -->
+    <!-- === END OF ANNOUNCEMENT SLIDER === -->
 
     <div class="toast" id="toast"></div>
 
@@ -1085,6 +1233,153 @@
 
         const $ = id => document.getElementById(id);
 
+        /* =========================================================
+           ANNOUNCEMENT LOOPING IMAGE SLIDER LOGIC
+           Add or change your images in static/announcements/ below!
+           ========================================================= */
+        const ANN_IMAGES = [
+            { src: "/static/announcements/aclyric.jpeg", alt: "العرض الثاني في المتجر" },
+            { src: "/static/announcements/free_delivery.jpg", alt: "إعلان التوصيل المجاني" }
+
+            // You can add a 3rd or 4th image here anytime:
+            // { src: "/static/announcements/offer3.jpg", alt: "إعلان ثالث" }
+        ];
+        const ANN_INTERVAL_MS = 3000; // Time per slide in milliseconds (4000ms = 4 seconds)
+
+        let annCurrentIndex = 0;
+        let annTimer = null;
+
+        function initAnnSlider() {
+            const track = $("ann-track");
+            const dotsContainer = $("ann-dots");
+            const prevBtn = $("ann-prev");
+            const nextBtn = $("ann-next");
+            const box = $("ann-box");
+
+            if (!track || ANN_IMAGES.length === 0) return;
+
+            // Build slides and pagination dots
+            track.innerHTML = ANN_IMAGES.map((img, i) => `
+                <div class="ann-slide">
+                    <img src="${img.src}" alt="${img.alt || 'إعلان المتجر ' + (i + 1)}"
+                         onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22440%22 height=%22320%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231e293b%22/><text x=%2250%25%22 y=%2248%25%22 fill=%22%23f8fafc%22 font-family=%22sans-serif%22 font-size=%2218%22 text-anchor=%22middle%22>ضع صورتك هنا:</text><text x=%2250%25%22 y=%2258%25%22 fill=%22%2338bdf8%22 font-family=%22monospace%22 font-size=%2214%22 text-anchor=%22middle%22>${img.src}</text></svg>'">
+                </div>
+            `).join("");
+
+            dotsContainer.innerHTML = ANN_IMAGES.map((_, i) => `
+                <button type="button" class="ann-dot ${i === 0 ? 'active' : ''}" aria-label="شريحة ${i + 1}" onclick="goToAnnSlide(${i})"></button>
+            `).join("");
+
+            // Hide arrows/dots if only 1 image exists
+            if (ANN_IMAGES.length <= 1) {
+                prevBtn.style.display = "none";
+                nextBtn.style.display = "none";
+                dotsContainer.style.display = "none";
+                return;
+            }
+
+            // Navigation button events
+            prevBtn.onclick = () => moveAnnSlide(-1);
+            nextBtn.onclick = () => moveAnnSlide(1);
+
+            // Pause auto-slide when hovering over the announcement card
+            box.addEventListener("mouseenter", pauseAnnSlider);
+            box.addEventListener("mouseleave", () => {
+                if (!$("ann-toggle").checked) startAnnSlider();
+            });
+
+            // Touch swipe support for mobile devices
+            let touchStartX = 0;
+            box.addEventListener("touchstart", e => {
+                touchStartX = e.changedTouches[0].screenX;
+                pauseAnnSlider();
+            }, { passive: true });
+
+            box.addEventListener("touchend", e => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    // Swipe left -> next slide; Swipe right -> previous slide
+                    moveAnnSlide(diff < 0 ? 1 : -1);
+                }
+                if (!$("ann-toggle").checked) startAnnSlider();
+            }, { passive: true });
+
+            updateAnnUI();
+            startAnnSlider();
+        }
+
+        function updateAnnUI() {
+            const track = $("ann-track");
+            const dots = document.querySelectorAll(".ann-dot");
+            if (track) {
+                track.style.transform = `translateX(-${annCurrentIndex * 100}%)`;
+            }
+            dots.forEach((dot, i) => {
+                dot.classList.toggle("active", i === annCurrentIndex);
+            });
+            resetProgressBar();
+        }
+
+        function resetProgressBar() {
+            const bar = $("ann-progress-bar");
+            if (!bar || ANN_IMAGES.length <= 1) return;
+            bar.style.transition = "none";
+            bar.style.width = "0%";
+            // Force reflow so transition restarts smoothly
+            void bar.offsetWidth;
+            bar.style.transition = `width ${ANN_INTERVAL_MS}ms linear`;
+            bar.style.width = "100%";
+        }
+
+        function moveAnnSlide(step) {
+            const total = ANN_IMAGES.length;
+            annCurrentIndex = (annCurrentIndex + step + total) % total; // Infinite loop
+            updateAnnUI();
+            if (!$("ann-toggle").checked) startAnnSlider();
+        }
+
+        window.goToAnnSlide = function (index) {
+            annCurrentIndex = index;
+            updateAnnUI();
+            if (!$("ann-toggle").checked) startAnnSlider();
+        };
+
+        function startAnnSlider() {
+            stopAnnSlider();
+            if (ANN_IMAGES.length <= 1) return;
+            resetProgressBar();
+            annTimer = setInterval(() => {
+                annCurrentIndex = (annCurrentIndex + 1) % ANN_IMAGES.length;
+                updateAnnUI();
+            }, ANN_INTERVAL_MS);
+        }
+
+        function pauseAnnSlider() {
+            if (annTimer) {
+                clearInterval(annTimer);
+                annTimer = null;
+            }
+            const bar = $("ann-progress-bar");
+            if (bar) {
+                const computedWidth = getComputedStyle(bar).width;
+                bar.style.transition = "none";
+                bar.style.width = computedWidth;
+            }
+        }
+
+        function stopAnnSlider() {
+            if (annTimer) {
+                clearInterval(annTimer);
+                annTimer = null;
+            }
+        }
+
+        // Initialize the announcement slider immediately
+        initAnnSlider();
+
+        /* =========================================================
+           STORE & CHATBOT APPLICATION LOGIC
+           ========================================================= */
         function showToast(text) {
             const t = $("toast");
             t.textContent = text;
@@ -1329,7 +1624,6 @@
         function cnt() { return Object.values(cart).reduce((a, b) => a + b, 0); }
         function tot() { return Object.entries(cart).reduce((s, [k, q]) => s + (byId(k) ? byId(k).price_jod * q : 0), 0); }
 
-        // UPDATED: Controls if the UI considers the cart "active" to prevent button overlap
         function upd() {
             if (S.items.length) {
                 Object.keys(cart).forEach(k => { if (!byId(k)) delete cart[k]; });
@@ -1340,10 +1634,10 @@
 
             if (cnt() > 0) {
                 b.style.display = "block";
-                document.body.classList.add("has-cart"); // Lifts the chat button up automatically
+                document.body.classList.add("has-cart");
             } else {
                 b.style.display = "none";
-                document.body.classList.remove("has-cart"); // Drops the chat button back down
+                document.body.classList.remove("has-cart");
             }
 
             b.textContent = `🛒 السلة (${cnt()}) — ${fmt(tot())}`;
@@ -1383,7 +1677,6 @@
                 `\nالمجموع: ${fmt(tot())}\n\nالاسم: ${$("nm")?.value || ""}\nالعنوان: ${$("ad")?.value || ""}\nملاحظات: ${$("nt")?.value || ""}`;
         }
 
-        // UPDATED: Added header layout with an 'X' button to easily close the cart
         function openCart() {
             const k0 = { nm: $("nm")?.value || "", ad: $("ad")?.value || "", nt: $("nt")?.value || "" };
             if (!cnt()) {
