@@ -119,7 +119,7 @@
             "id": "esp32",
             "name": "ESP32 DevKitC (ESP32-WROOM-32D)",
             "category": "boards",
-            "price_jod": 4.15,
+            "price_jod": 7.0,
             "in_stock": true,
             "tags": "اي اس بي esp32 wifi bluetooth واي فاي",
             "description": "لوحة تطوير ESP32-DevKitC بوحدة ESP32-WROOM-32D (واي فاي وبلوتوث)، متوافقة مع Arduino."
